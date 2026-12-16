@@ -6,7 +6,7 @@ __pycache__/
 .DS_Store
 Thumbs.db
 
-# Weights & caches (train locally; not required to read reported tables)
+# Weights & caches (not required to read reported tables)
 *.pth
 *.pt
 *.ckpt
@@ -15,12 +15,3 @@ Thumbs.db
 Checkpoints*/
 **/Checkpoints*/
 *.log
-
-# Local data mirrors (download datasets separately — see DATA.md)
-data/raw/
-data/DRIVE/
-data/CHASE_DB1/
-data/STARE/
-data/HRF/
-data/FIVES/
-data/Unified_Retinal_V4/

@@ -76,13 +76,26 @@ requirements.txt
 
 ---
 
+## Datasets (included)
+
+Individual **and** merged data live under `data/` (~2.5 GB total):
+
+| Folder | Type |
+|--------|------|
+| `data/DRIVE`, `CHASE_DB1`, `STARE`, `HRF`, `FIVES` | Individual |
+| `data/Unified_Retinal_V4` | Merged multi-domain |
+
+See **DATA.md**. Scripts default to `./data` (`VR_DATA` optional).
+
+---
+
 ## Install
 
 ```bash
 python -m venv .venv
 # Windows: .venv\Scripts\activate
 pip install -r requirements.txt
-pip install -e .   # optional if you add a setup; or keep PYTHONPATH=repo root
+pip install -e .
 ```
 
 CUDA GPU recommended (MiT-B2 training). CPU can load reported CSVs / notebook without retraining.
@@ -91,7 +104,7 @@ CUDA GPU recommended (MiT-B2 training). CPU can load reported CSVs / notebook wi
 
 ## Reproduce
 
-1. Download datasets and set `VR_DATA` (see **DATA.md**).
+1. Datasets are already in `data/` (or set `VR_DATA`).
 2. Inspect reported numbers (no GPU needed):
 
 ```bash

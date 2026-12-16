@@ -1,0 +1,29 @@
+{
+  "name": "Unified_Retinal_V4",
+  "total_images": 933,
+  "max_dim_px": 1024,
+  "gt_area_threshold": 0.25,
+  "splits": {
+    "val_cal": 94,
+    "train": 576,
+    "test": 263
+  },
+  "by_dataset_split": {
+    "CHASE_DB1__test": 8,
+    "CHASE_DB1__train": 16,
+    "CHASE_DB1__val_cal": 4,
+    "DRIVE__test": 20,
+    "DRIVE__train": 16,
+    "DRIVE__val_cal": 4,
+    "FIVES__test": 200,
+    "FIVES__train": 520,
+    "FIVES__val_cal": 80,
+    "HRF__test": 30,
+    "HRF__train": 12,
+    "HRF__val_cal": 3,
+    "STARE__test": 5,
+    "STARE__train": 12,
+    "STARE__val_cal": 3
+  },
+  "patient_overlap_check": "PASS (0 shared patient_ids across train/val_cal/test)"
+}

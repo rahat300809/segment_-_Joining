@@ -53,7 +53,7 @@ from vesselrepair.train import TrainConfig, load_backbone, out_of_fold_predictio
 from vesselrepair.uncertainty import predict
 from vesselrepair.unified import train_unified_balanced
 
-RAW = Path(os.environ.get("VR_DATA", r"F:\content\drive\MyDrive\MedicalResearch"))
+RAW = Path(os.environ.get("VR_DATA", str(ROOT / "data")))
 DRIVE_ROOT = RAW / "DRIVE"
 CHASE_ROOT = RAW / "CHASE_DB1"
 CLEAN_META = ROOT / "results" / "splits" / "metadata_v7_clean.csv"

@@ -1,45 +1,39 @@
-# Datasets (not shipped in this repository)
+# Datasets (included under `data/`)
 
-Place official datasets under a single root (default example):
+This release ships **individual** sources and the **merged** Unified build used in V8.
 
 ```
-$VR_DATA/
-  DRIVE/                 # official train/ + test/ with 1st_manual
-  CHASE_DB1/
-  STARE/
-  HRF/
-  FIVES/
-  Unified_Retinal_V4/    # merged multi-domain build used in the paper
+data/
+  DRIVE/                 # official individual (~29 MB)
+  CHASE_DB1/             # individual (~2 MB)
+  STARE/                 # individual (~32 MB)
+  HRF/                   # individual (~106 MB)
+  FIVES/                 # individual (~1.7 GB)
+  Unified_Retinal_V4/    # merged multi-domain (~0.75 GB)
 ```
 
-Set the root once:
+Default path for scripts: repo `data/` (override with `VR_DATA` if needed).
 
 ```bash
-# Windows PowerShell
-$env:VR_DATA = "F:\path\to\MedicalResearch"
-
-# Linux / macOS
-export VR_DATA=/path/to/MedicalResearch
+# optional override
+export VR_DATA=/path/to/data   # Linux/macOS
+$env:VR_DATA = "F:\path\to\data"  # Windows
 ```
 
-## Leakage-free merged split (V8)
+## Merged protocol (V8)
 
-Use the cleaned metadata shipped with this release:
-
-- `results/splits/metadata_v7_clean.csv` — **927** images after MD5 dedup  
-- Splits: train **571** / val_cal **94** / test **262**  
-- Patient-disjoint; unique `record_id = {split}__{image_id}`  
-- Scorer fit patients ⊥ CRC calibration patients  
-
-`image_path` / `mask_path` / `fov_path` columns may point to the authors’ absolute paths. Remap them to your local `Unified_Retinal_V4/{split}/images|masks|fov/` using `image_id` + `split`, or edit `VR_DATA` and rewrite paths before training.
-
-Audit notes: `results/splits/LEAKAGE_AUDIT_REPORT.md`
+- Split CSV: `results/splits/metadata_v7_clean.csv` (927 images after MD5 dedup)
+- train **571** / val_cal **94** / test **262**
+- Images resolved from `data/Unified_Retinal_V4/{split}/images|masks|fov/`
 
 ## Individual protocols
 
-| Dataset | Train | Test | Calibration |
-|---------|------:|-----:|-------------|
-| DRIVE | official 20 | official 20 | OOF on train only |
-| CHASE_DB1 | 20 (protocol 20/8) | 8 | OOF on train only |
+| Dataset | Role in V8 |
+|---------|------------|
+| DRIVE | Official train/test individual experiment |
+| CHASE_DB1 | Protocol 20/8 individual experiment |
+| STARE, HRF, FIVES | Included for completeness / Unified construction |
 
-Images themselves must be obtained from the original dataset providers; this repo contains **code + reported tables + split CSV**, not fundus pixels.
+## License note
+
+Fundus images remain under the **original dataset licenses**. Redistribution here is for paper reproducibility of this code release; cite the original dataset papers when using the images.
