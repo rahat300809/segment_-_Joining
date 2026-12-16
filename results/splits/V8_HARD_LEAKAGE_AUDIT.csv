@@ -1,0 +1,35 @@
+check,scope,status,detail
+meta_exists,merged,PASS,n=927 file=metadata_v7_clean.csv
+split_counts,merged,PASS,"{'train': 571, 'test': 262, 'val_cal': 94}"
+patient_overlap_train_val_cal,merged,PASS,0 shared patient_id
+patient_overlap_train_test,merged,PASS,0 shared patient_id
+patient_overlap_val_cal_test,merged,PASS,0 shared patient_id
+unique_record_id,merged,PASS,all 927 unique
+image_files_readable,merged,PASS,all image paths readable
+md5_csv_vs_disk,merged,PASS,CSV md5 matches disk
+md5_cross_split,merged,PASS,no identical bytes across splits
+md5_within_split_dups,merged,PASS,no within-split content dups
+image_id_multi_split,merged,WARN,47 image_id strings appear in >1 split (record_id should disambiguate); same-bytes among sampled=0
+scorer_vs_crc_patients,merged,PASS,scorer_patients=46 crc_patients=46 disjoint
+dataset_CHASE_DB1,merged,PASS,"n=28 splits={'train': np.int64(16), 'test': np.int64(8), 'val_cal': np.int64(4)} patient+md5 OK"
+dataset_DRIVE,merged,PASS,"n=40 splits={'test': np.int64(20), 'train': np.int64(16), 'val_cal': np.int64(4)} patient+md5 OK"
+dataset_FIVES,merged,PASS,"n=794 splits={'train': np.int64(515), 'test': np.int64(199), 'val_cal': np.int64(80)} patient+md5 OK"
+dataset_HRF,merged,PASS,"n=45 splits={'test': np.int64(30), 'train': np.int64(12), 'val_cal': np.int64(3)} patient+md5 OK"
+dataset_STARE,merged,PASS,"n=20 splits={'train': np.int64(12), 'test': np.int64(5), 'val_cal': np.int64(3)} patient+md5 OK"
+DRIVE_counts,DRIVE,PASS,train=20 test=20
+DRIVE_name_overlap,DRIVE,PASS,0 shared filenames
+DRIVE_patient_overlap,DRIVE,PASS,0 shared patient_id
+DRIVE_md5_train_test,DRIVE,PASS,no train↔test identical RGB bytes
+DRIVE_md5_within_train,DRIVE,PASS,no within-split content dups
+DRIVE_md5_within_test,DRIVE,PASS,no within-split content dups
+DRIVE_method_OOF_CRC,DRIVE,WARN,Scorer CV + CRC both use train OOF tables (standard small-n nested protocol; NOT test leakage)
+CHASE_DB1_counts,CHASE_DB1,PASS,train=20 test=8
+CHASE_DB1_name_overlap,CHASE_DB1,PASS,0 shared filenames
+CHASE_DB1_patient_overlap,CHASE_DB1,PASS,0 shared patient_id
+CHASE_DB1_md5_train_test,CHASE_DB1,PASS,no train↔test identical RGB bytes
+CHASE_DB1_md5_within_train,CHASE_DB1,PASS,no within-split content dups
+CHASE_DB1_md5_within_test,CHASE_DB1,PASS,no within-split content dups
+CHASE_DB1_method_OOF_CRC,CHASE_DB1,WARN,Scorer CV + CRC both use train OOF tables (standard small-n nested protocol; NOT test leakage)
+key_numbers_merged_mitb2,merged_mitb2,PASS,n_train=571 n_test=262 calibration=patient_halves lambda=0.1832529152655888
+key_numbers_individual_drive,individual_drive,PASS,n_train=20 n_test=20 calibration=OOF_on_train_only lambda=0.9411269811735992
+key_numbers_individual_chase,individual_chase,PASS,n_train=20 n_test=8 calibration=OOF_on_train_only lambda=0.9555395232881695

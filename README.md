@@ -139,6 +139,35 @@ Leakage controls: content-deduplicated Unified split; patient-disjoint folds; sc
 
 ---
 
+## Leakage-free training validation
+
+Hard audit verdict: **NO HARD TEST LEAKAGE** (PASS=31, FAIL=0).
+
+| Artifact | Path |
+|----------|------|
+| PDF report | [`results/V8_HARD_LEAKAGE_AUDIT.pdf`](results/V8_HARD_LEAKAGE_AUDIT.pdf) |
+| Full checklist (MD) | [`results/splits/V8_HARD_LEAKAGE_AUDIT.md`](results/splits/V8_HARD_LEAKAGE_AUDIT.md) |
+| CI validation report | [`results/splits/V8_LEAKAGE_FREE_VALIDATION.md`](results/splits/V8_LEAKAGE_FREE_VALIDATION.md) |
+
+Local / CI check (no GPU, metadata only):
+
+```bash
+python scripts/validate_leakage_free_v8.py \
+  --meta results/splits/metadata_v7_clean.csv \
+  --out-dir results/splits
+```
+
+GitHub Actions workflow: [`.github/workflows/leakage_validation.yml`](.github/workflows/leakage_validation.yml)  
+Fails the PR/push if any patient-ID or MD5 cross-split contamination is detected.
+
+Optional full disk MD5 recheck (needs images under `data/` or absolute paths):
+
+```bash
+python scripts/validate_leakage_free_v8.py --meta results/splits/metadata_v7_clean.csv --with-images
+```
+
+---
+
 ## Citation
 
 If you use this code, please cite the accompanying paper (update with final venue/DOI):

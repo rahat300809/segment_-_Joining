@@ -1,0 +1,14 @@
+check,status,detail
+meta_exists,PASS,n=927 file=metadata_v7_clean.csv
+split_counts,PASS,"{'train': 571, 'test': 262, 'val_cal': 94}"
+unique_record_id,PASS,all 927 unique
+patient_overlap_train_val_cal,PASS,0 shared patient_id
+patient_overlap_train_test,PASS,0 shared patient_id
+patient_overlap_val_cal_test,PASS,0 shared patient_id
+md5_cross_split_csv,PASS,no identical MD5 across splits (CSV)
+scorer_vs_crc_patients,PASS,scorer_patients=46 crc_patients=46 disjoint
+dataset_CHASE_DB1,PASS,n=28 patient+md5 OK
+dataset_DRIVE,PASS,n=40 patient+md5 OK
+dataset_FIVES,PASS,n=794 patient+md5 OK
+dataset_HRF,PASS,n=45 patient+md5 OK
+dataset_STARE,PASS,n=20 patient+md5 OK

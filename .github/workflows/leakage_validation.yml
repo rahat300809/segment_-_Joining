@@ -1,0 +1,42 @@
+name: Leakage-Free Split Validation
+
+on:
+  push:
+    branches: [main, master]
+  pull_request:
+  workflow_dispatch:
+
+jobs:
+  validate-splits:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+
+      - name: Install deps
+        run: |
+          python -m pip install --upgrade pip
+          pip install pandas numpy
+
+      - name: Run leakage-free validation (metadata CSV)
+        run: |
+          python scripts/validate_leakage_free_v8.py \
+            --meta results/splits/metadata_v7_clean.csv \
+            --out-dir results/splits
+
+      - name: Upload validation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: v8-leakage-free-validation
+          path: |
+            results/splits/V8_LEAKAGE_FREE_VALIDATION.md
+            results/splits/V8_LEAKAGE_FREE_VALIDATION.csv
+            results/splits/V8_HARD_LEAKAGE_AUDIT.md
+            results/splits/V8_HARD_LEAKAGE_AUDIT.pdf
+          if-no-files-found: warn
