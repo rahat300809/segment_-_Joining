@@ -1,0 +1,26 @@
+{
+  "n_train": 571,
+  "n_val_cal": 94,
+  "n_test": 262,
+  "n_scorer_fit": 46,
+  "n_crc_cal": 48,
+  "scorer_auc": 0.7433214655134701,
+  "lambda_crc": 0.9106744708638002,
+  "all_base": {
+    "dice": 0.7639114672208017,
+    "cldice": 0.783942210989333,
+    "betti0_error": 147.54198473282443,
+    "path_correct": 0.7256389334849318
+  },
+  "all_learned_prune": {
+    "dice": 0.7669692680117706,
+    "cldice": 0.790577723030489,
+    "betti0_error": 31.47328244274809,
+    "path_correct": 0.8038685932388222
+  },
+  "leakage_fixes": [
+    "content-deduped Unified split (927 images)",
+    "unique record_id names",
+    "scorer_fit patients disjoint from crc_cal patients"
+  ]
+}

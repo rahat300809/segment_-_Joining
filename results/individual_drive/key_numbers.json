@@ -1,0 +1,29 @@
+{
+  "protocol": "individual_drive",
+  "n_train": 20,
+  "n_test": 20,
+  "calibration": "OOF_on_train_only",
+  "scorer_auc": 0.6747120495182048,
+  "lambda_crc": 0.9411269811735992,
+  "uncertainty": "mc_tta_ensemble",
+  "ethics": [
+    "ImageNet init only (no leaky V4 task weights)",
+    "Clean Unified metadata_v7_clean (MD5-deduped, unique record_id)",
+    "Patient-disjoint splits; scorer_fit \u22a5 crc_cal",
+    "Threshold / CRC / scorer never see test labels",
+    "TTA + MC disclosed at inference",
+    "Individual CRC/scorer use train OOF only (no test labels)"
+  ],
+  "all_base": {
+    "dice": 0.8115854879821229,
+    "cldice": 0.8297450702051237,
+    "betti0_error": 52.05,
+    "path_correct": 0.7542500000000001
+  },
+  "all_learned_prune": {
+    "dice": 0.811806253653908,
+    "cldice": 0.8313067886087225,
+    "betti0_error": 5.35,
+    "path_correct": 0.8164999999999999
+  }
+}

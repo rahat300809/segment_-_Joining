@@ -1,0 +1,29 @@
+{
+  "protocol": "individual_chase",
+  "n_train": 20,
+  "n_test": 8,
+  "calibration": "OOF_on_train_only",
+  "scorer_auc": 0.7711178744887526,
+  "lambda_crc": 0.9555395232881695,
+  "uncertainty": "mc_tta_ensemble",
+  "ethics": [
+    "ImageNet init only (no leaky V4 task weights)",
+    "Clean Unified metadata_v7_clean (MD5-deduped, unique record_id)",
+    "Patient-disjoint splits; scorer_fit \u22a5 crc_cal",
+    "Threshold / CRC / scorer never see test labels",
+    "TTA + MC disclosed at inference",
+    "Individual CRC/scorer use train OOF only (no test labels)"
+  ],
+  "all_base": {
+    "dice": 0.7947973656279841,
+    "cldice": 0.8308908829383782,
+    "betti0_error": 48.625,
+    "path_correct": 0.791875
+  },
+  "all_learned_prune": {
+    "dice": 0.7949104189396539,
+    "cldice": 0.8313738215970248,
+    "betti0_error": 15.375,
+    "path_correct": 0.82375
+  }
+}

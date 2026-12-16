@@ -1,0 +1,51 @@
+{
+  "source": "F:\\content\\drive\\MyDrive\\MedicalResearch\\Unified_Retinal_V4",
+  "n_v4": 933,
+  "n_v7_clean": 927,
+  "n_dropped_content_dups": 6,
+  "cross_split_content_dups_before": [
+    [
+      {
+        "split": "val_cal",
+        "image_id": "FIVES_118_A.png",
+        "patient_id": "FIVES_TR_118_A"
+      },
+      {
+        "split": "train",
+        "image_id": "FIVES_34_A.png",
+        "patient_id": "FIVES_TR_34_A"
+      }
+    ]
+  ],
+  "splits": {
+    "val_cal": 94,
+    "train": 571,
+    "test": 262
+  },
+  "by_dataset_split": {
+    "CHASE_DB1__test": 8,
+    "CHASE_DB1__train": 16,
+    "CHASE_DB1__val_cal": 4,
+    "DRIVE__test": 20,
+    "DRIVE__train": 16,
+    "DRIVE__val_cal": 4,
+    "FIVES__test": 199,
+    "FIVES__train": 515,
+    "FIVES__val_cal": 80,
+    "HRF__test": 30,
+    "HRF__train": 12,
+    "HRF__val_cal": 3,
+    "STARE__test": 5,
+    "STARE__train": 12,
+    "STARE__val_cal": 3
+  },
+  "patient_overlap_check": "PASS",
+  "unique_record_id_check": "PASS",
+  "unique_content_hash_across_splits": "PASS",
+  "protocol_notes": [
+    "Dropped MD5-duplicate images (kept test>val_cal>train).",
+    "record_id = '{split}__{image_id}' is globally unique.",
+    "FIVES train/test shared stems are different files; record_id disambiguates.",
+    "V7 re-run must fit scorer and CRC on disjoint calibration folds."
+  ]
+}

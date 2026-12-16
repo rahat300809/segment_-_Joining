@@ -1,0 +1,30 @@
+{
+  "protocol": "merged_mitb2",
+  "n_train": 571,
+  "n_val_cal": 94,
+  "n_test": 262,
+  "n_scorer_fit": 46,
+  "n_crc_cal": 48,
+  "scorer_auc": 0.7590067761236013,
+  "lambda_crc": 0.1832529152655888,
+  "uncertainty": "mc_tta_ensemble",
+  "ethics": [
+    "ImageNet init only (no leaky V4 task weights)",
+    "Clean Unified metadata_v7_clean (MD5-deduped, unique record_id)",
+    "Patient-disjoint splits; scorer_fit \u22a5 crc_cal",
+    "Threshold / CRC / scorer never see test labels",
+    "TTA + MC disclosed at inference"
+  ],
+  "all_base": {
+    "dice": 0.8442577889475216,
+    "cldice": 0.8641645590123248,
+    "betti0_error": 40.94656488549618,
+    "path_correct": 0.8339317383210513
+  },
+  "all_learned_prune": {
+    "dice": 0.8449901343003317,
+    "cldice": 0.8659989207931508,
+    "betti0_error": 7.580152671755725,
+    "path_correct": 0.8900514964255423
+  }
+}
